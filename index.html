@@ -1,15 +1,80 @@
-UK Scots Pine Common Garden Research Resource
-A collection of research publications, datasets and resources associated with Scots pine common garden experiments in the UK.
-
-About Publications Datasets PhD Theses
-About the Research
-This resource brings together research associated with Scots pine (Pinus sylvestris) common garden experiments, providing links to published studies and datasets.
-
-Publications
-Research publications will be listed here.
-
-Datasets
-Explore the UKCEH Scots pine trial dataset collection .
-
-PhD Theses
-Related doctoral research will be listed here.
+bash -lc cat > /mnt/data/build_site.py <<'PY'
+import re, html
+from pathlib import Path
+raw = '''Papers – directly associated with the trial
+- Perry, A., Moore, B., Jones, S., Kaur, S., Crampton, B., Gurung, A., Nemeth, K., Barber, H., Stockan, J., Cottrell, J., Beaton, J., Cavers, S. 2026. A decade of disease survey data in a progeny-provenance trial: Dothistroma needle blight in Scots pine. Scientific Data https://doi.org/10.1038/s41597-026-08434-2
+- Moore ,B., Perry, A., Kaur, S., Crampton, B., Gurung, A., Beaton, J., Smith, V.A., Morris, J., Hedley, P.E., Nemeth, K., Barber, H., Cavers, S., Jones, S. 2026. Metabarcode and transcriptome datasets of Pinus sylvestris to assess fungal phyllosphere and disease dynamics. Scientific Data https://www.doi.org/10.1038/s41597-026-08035-z
+- Perry, A., Beaton, J. K, Stockan, J. A. Cottrell, J. E., Iason, G. R., Cavers, S. 2025. Tree nursery environments and their effect on early trait variation. Forestry, 1-12. https://doi.org/10.1093/forestry/cpaf011
+- Perry, A., Beaton, J. K, Stockan, J. A. Cottrell, J. E., Iason, G. R., Cavers, S. 2024. Significant and persistent carryover effects in Scots pine. bioRxiv 2024.08.23.609343. https://doi.org/10.1101/2024.08.23.609343
+- Beaton, J. K, Perry, A., Cottrell, J. E., Iason, G. R., Stockan, J. A. & Cavers, S. 2022. Phenotypic trait variation in a long-term multisite common garden experiment of Scots pine (Pinus sylvestris) in Scotland. Scientific Data 9,671. https://doi.org/10.1038/s41597-022-01791-8
+- Perry, A., Wachowiak, W., Beaton, J., Iason, G. & Cavers, C. 2022. Identifying and testing marker-trait associations for growth and phenology in three pine species. Evolutionary Applications. https://doi.org/10.1111/eva.13345
+- Schönrogge, K., Gibbs, M., Oliver, A., Cavers, S., Gweon, H. S., Ennos, R. A., Cottrell, J. E., Iason, G. R., Taylor, J. 2022. Environmental factors and host genetic variation shape the fungal endophyte communities within needles of Scots pine (Pinus sylvestris). Fungal Ecology. https://doi.org/10.1016/j.funeco.2022.101162
+- Kastally, C., Niskanen, A. K., Perry, A., Kujala, S. T., Avia, K., Cervantes, S., Haapanen, M., Kesälahti, R., Kumpala, T. A., Mattila, T. M., Ojeda Alayon, D. I., Tyrmi, J. S., Wachowiak, W., Cavers, S., Kärkkäinen, K., Savolainen, O. & Pyhäjärvi, T. 2021. Taming the massive genome of Scots pine with PiSy50k, a new genotyping array for conifer research. The Plant Journal. https://doi.org/10.1111/tpj.15628
+Papers – indirectly associated with the trial
+- Taylor, J. E., Schonrogge, K., Oliver, A., Cavers, S., Cottrell, J. E., Perry, A., Melanie, G., Ennos, R. 2024. Effects of fungicide application on the foliar endophytic fungi of Scots pine (Pinus sylvestris). Fungal Ecology, 76: e101438. https://doi.org/10.1016/j.funeco.2025.101438
+- Perry, A., Wachowiak, W., Downing, A., Talbot, R. and Cavers, S., 2020. Development of a single nucleotide polymorphism array for population genomic studies in four European pine species. Molecular Ecology Resources, 20(6), pp.1697-1705. https://doi.org/10.1111/1755-0998.13223
+- Donnelly, K., Cavers, S., Cottrell, J. E., Ennos, R. A. 2018. Cryptic genetic variation and adaptation to waterlogging in Caledonian Scots pine, Pinus sylvestris L. 2018. Ecology and Evolution. https://doi.org/10.1002/ece3.4389
+- Wachowiak, W., Perry, A., Donnelly, K. & Cavers, S. (2017) Early phenology and growth trait variation in closely related European pine species. Ecology and Evolution. https://doi.org/10.1002/ece3.3690
+- Whittet R, Cavers S, Cottrell J, Rosique-Esplugas C, Ennos R. Substantial variation in the timing of pollen production reduces reproductive synchrony between distant populations of Pinus sylvestris L. in Scotland. Ecol Evol. 2017; 7: 5754–5765. https://doi.org/10.1002/ece3.3154
+- Donnelly, K., Cavers, S., Cottrell, J.E., Ennos, R. A. 2016. Genetic variation for needle traits in Scots pine (Pinus sylvestris L.). Tree Genetics & Genomes. 12, 40. https://doi.org/10.1007/s11295-016-1000-4
+- Perry, A., Wachowiak, W., Brown, A. V., Ennos, R. A., Cottrell, J. E. & Cavers, S. (2016) Substantial heritable variation for susceptibility to Dothistroma septosporum within populations of native British Scots pine (Pinus sylvestris). Plant Pathology. 65: 987-996. https://doi.org/10.1111/ppa.12528
+- Perry, A., Brown, A. V., Cavers, S., Cottrell, J. E. & Ennos, R. A. (2016) Has Scots pine (Pinus sylvestris) co-evolved with Dothistroma septosporum in Scotland? Evidence for spatial heterogeneity in the susceptibility of native provenances. Evolutionary Applications. https://doi.org/10.1111/eva.12395
+- Donnelly, K., Cottrell, J. E., Ennos, R. A., Vendramin, G. G., A'Hara, S., King, S., Perry, A., Wachowiak, W. & Cavers, S. (2016) Reconstructing the plant mitochondrial genome for marker discovery: a case study using Pinus. Molecular Ecology Resources. https://doi.org/10.1111/1755-0998.12646
+- Wachowiak, W., Trivedi, U., Perry, A. & Cavers, S. (2015) Comparative transcriptomics of a complex of four European pine species. BMC Genomics 16:234. https://doi.org/10.1186/s12864-015-1401-z
+- Salmela, M., Cavers, S., Cottrell, J. E., Iason, G. R., & Ennos, R. A. 2011, Plant Ecol Div - Seasonal patterns of photochemical capacity and spring phenology reveal genetic differentiation among native Scots pine (Pinus sylvestris L.) populations in Scotland. Forest Ecology and Management. https://doi.org/10.1016/j.foreco.2011.05.037
+- Salmela, M., Cavers, S., Cottrell, J. E., Iason, G. R., & Ennos, R. A. 2013. Spring phenology shows genetic variation among and within populations in seedlings of Scots pine (Pinus sylvestris L.) in the Scottish Highlands. Plant Ecology and Diversity. https://doi.org/10.1080/17550874.2013.795627
+- Salmela, M. J., Cavers, S., Wachowiak, W., Cottrell, J. E., Iason, G. R., Ennos, R. A., 2010. Understanding the evolution of native pinewoods in Scotland will benefit their future management and conservation, Forestry: An International Journal of Forest Research, Volume 83, Issue 5, 535–545, https://doi.org/10.1093/forestry/cpq036
+Datasets – directly associated with the trial
+- Perry, A.; Lobo-Guerrero Villegas, J.P.; Nemeth, K.; Beaton, J.K.; Stockan, J.A.; Cottrell, J.E.; Cavers, S. (2026). Long-term multisite Scots pine trial, Scotland: Genotyping data using the Scots pine single nucleotide polymorphism (SNP) array (PiSy50k). NERC EDS Environmental Information Data Centre. https://doi.org/10.5285/d54da9aa-f5e6-44ed-b3ed-969dbd4723c1
+- Perry, A.; Beaton, J.K.; Stockan, J.A.; Cottrell, J.E.; Iason, G.R.; Cavers, S. (2026). Long-term multisite Scots pine trial, Scotland: field phenotypes, 2013-2025. NERC EDS Environmental Information Data Centre. https://doi.org/10.5285/ca8c9dcf-6267-4c0a-b9bc-ef8255908546
+- Perry, A.; Baden, R.; Beaton, J.K.; Cottrell, J.E.; Dickenmann, L.; Donnelly, K.; Lobo-Guerrero Villegas, J.P.; Mullett, M.; Nemeth, K.; Stockan, J.A.; Cavers, S. (2026). Long-term multisite Scots pine trial, Scotland: annual Dothistroma needle blight surveys, 2015-2025. NERC EDS Environmental Information Data Centre. https://doi.org/10.5285/c3b45aac-a497-4e57-9ee0-8cdd8677f5de
+- Shortman, J.; Perry, A.; Cavers, S. (2025). Long-term multisite Scots pine trial, Scotland: cone and seed phenotypes, 2024. NERC EDS Environmental Information Data Centre. https://doi.org/10.5285/b98e92cf-6ff5-42e2-8053-021ea04db01c
+- Perry, A.; Beaton, J. K.; Stockan, J. A.; Cottrell, J. E.; Iason, G. R.; Cavers, S. (2024). Long-term multisite Scots pine trial, Scotland: temperatures and temperature variances for tree nurseries, 2007-2012. NERC EDS Environmental Information Data Centre. https://doi.org/10.5285/81841d93-41e2-47a7-b15a-92d1e1cf07f7
+- Perry, A.; Beaton, J.K.; Stockan, J.A.; Cottrell, J.E.; Iason, G.R.; Cavers, S. (2022). Long-term multisite Scots pine trial, Scotland: mother tree, cone and seed phenotypes, 2007 v2. NERC EDS Environmental Information Data Centre. (Dataset). https://doi.org/10.5285/8a86cb01-46d5-4620-a2be-c15c7616fbe8
+- Perry, A.; Beaton, J.K.; Stockan, J.A.; Cottrell, J.E.; Iason, G.R.; Cavers, S. (2022). Long-term multisite Scots pine trial, Scotland: nursery phenotypes, 2007-2011. NERC EDS Environmental Information Data Centre. (Dataset). https://doi.org/10.5285/29ced467-8e03-4132-83b9-dc2aa50537cd
+- Perry, A.; Beaton, J.; Iason, G.; Cottrell, J.; Stockan, J.; Cavers, S. (2021). Long-term multi-site Scots pine single nucleotide polymorphism (SNP) genotypes and phenotypes for marker-trait association analysis. NERC EDS Environmental Information Data Centre. (Dataset). https://doi.org/10.5285/52248442-a50f-4fc0-a73e-31c61cd27df9
+Datasets – indirectly associated with the trial
+- Perry, A.; Wachowiak, W.; Donnelly, K.; Cavers, S. (2021). Single nucleotide polymorphism (SNP) genotypes and phenotypes for marker-trait association analysis of three pine species grown in a glasshouse. NERC EDS Environmental Information Data Centre. (Dataset). https://doi.org/10.5285/55118e26-cf5c-41d6-9157-738fce6bdddf
+- Cavers, S.; Wachowiak, W.; Perry, A. (2020). Scots pine single nucleotide polymorphisms (SNP) for Axiom array. NERC Environmental Information Data Centre. (Dataset). https://doi.org/10.5285/cbaa464a-ac18-42bf-8518-c746d8d97270
+- Cavers, S.; Wachowiak, W.; Perry, A. (2020). Conversion rate, frequency and state of single nucleotide polymorphism loci for Scots pine Axiom microarray. NERC Environmental Information Data Centre. (Dataset). https://doi.org/10.5285/0ba33e96-67cb-4650-b2bd-6ee13fa7de97
+- Cavers, S.; Wachowiak, W.; Perry, A. (2020). Scots pine single nucleotide polymorphism (SNP) genotypes for Axiom array validation. NERC Environmental Information Data Centre. (Dataset). https://doi.org/10.5285/7ee55609-d6b1-4693-8b36-2bf84fef76c2
+- Perry, A.; Cavers, S. (2016). Susceptibility of native Scots pine (Pinus sylvestris) to Dothistroma septosporum following natural inoculation at Torrs Warren, Galloway 2013-2015. NERC Environmental Information Data Centre. (Dataset). https://doi.org/10.5285/99e028cc-4c3c-490b-bade-b9ef062a16e8
+- Wachowiak, W.; Trivedi, U.; Telford, A.; Cavers, S. (2014). Comparative transcriptomics of a complex of four European pine species. NERC Environmental Information Data Centre. (Dataset). https://doi.org/10.5285/b6900166-ded6-4f7a-8734-484b6f77b2f1
+PhD theses
+- Richard Whittet: 2016. Genetic resources of native tree species and their deployment under climate change. https://era.ed.ac.uk/server/api/core/bitstreams/b9a503f0-1c79-44a0-8deb-ec243a0bc9aa/content
+- Annika Perry: 2016. Phenotypic and genotypic variation in the Dothistroma-Pinus pathosystem. https://era.ed.ac.uk/server/api/core/bitstreams/ceea6e40-9dc0-40d5-9f7f-453ba0c63606/content
+- Kevin Donnelly: 2015. Molecular and adaptive variation in the Caledonian pine, Pinus sylvestris (L.). https://era.ed.ac.uk/server/api/core/bitstreams/d28274fd-2fe2-4b71-b1a0-99ac17c85403/content
+- Matti Salmela, 2011. Adaptive genetic variation in Scots pine (Pinus sylvestris L.) in Scotland. https://nora.nerc.ac.uk/id/eprint/14420/1/MJ_Salmela_2011_with_functions.pdf'''
+sections={}; current=None
+for line in raw.splitlines():
+ if line.startswith('- '):
+  match=re.search(r'https?://\S+',line)
+  if match: sections[current].append((line[2:match.start()].strip(),match.group()))
+ else:
+  current=line.strip();sections[current]=[]
+parts=[]
+for key,items in sections.items():
+ typ='papers' if key.startswith('Papers') else 'datasets' if key.startswith('Datasets') else 'theses'
+ direct='direct' if 'directly' in key and 'indirectly' not in key else 'indirect' if 'indirectly' in key else 'thesis'
+ heading=key.replace(' – ', ': ')
+ cards='\n'.join(f'<article class="record" data-type="{typ}" data-relation="{direct}" data-text="{html.escape(text.lower(),quote=True)}"><p>{html.escape(text)}</p><a href="{html.escape(url,quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(url)} ↗</a></article>' for text,url in items)
+ parts.append(f'<section class="group" id="{typ}-{direct}"><div class="group-head"><h3>{html.escape(heading)}</h3><span>{len(items)} records</span></div>{cards}</section>')
+body='\n'.join(parts)
+page='''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UK Scots Pine Common Garden Trials | Research and Data Resources</title>
+<style>
+:root{color-scheme:light;--pine:#173f35;--leaf:#39715a;--cream:#f5f7f3;--line:#dbe5df;--text:#24352e}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.65 system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--text);background:var(--cream)}a{color:#17634d;overflow-wrap:anywhere}a:hover{text-decoration-thickness:2px}.wrap{max-width:1120px;margin:auto;padding:0 24px}.hero{background:linear-gradient(125deg,#123b32,#285d48);color:white;padding:55px 0 50px}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:700;color:#c3e1cf}.hero h1{font-size:clamp(2rem,4.6vw,3.5rem);line-height:1.13;max-width:800px;margin:14px 0}.hero p{max-width:750px;color:#e2efe7;font-size:1.12rem}.nav{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav .wrap{display:flex;flex-wrap:wrap;gap:22px;padding-top:12px;padding-bottom:12px}.nav a{font-weight:650;text-decoration:none}.intro{padding:32px 0 14px}.intro p{max-width:830px}.feature{background:#e6efe8;border-left:4px solid var(--leaf);padding:18px 22px;border-radius:6px;margin:18px 0 30px}.controls{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin:20px 0 28px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:end}.controls label{display:block;font-size:.9rem;font-weight:700;margin-bottom:5px}input,select{width:100%;padding:12px;border:1px solid #a9bbb1;border-radius:7px;font:inherit;background:white;color:var(--text)}button{padding:12px 18px;border:0;border-radius:7px;background:var(--pine);color:white;font:inherit;cursor:pointer}.group{margin:36px 0;scroll-margin-top:85px}.group-head{display:flex;align-items:baseline;justify-content:space-between;gap:15px;border-bottom:2px solid #b9cfc0;margin-bottom:14px}.group h3{font-size:1.4rem;margin:0 0 10px}.group-head span{white-space:nowrap;color:#567064;font-size:.88rem}.record{background:white;border:1px solid var(--line);border-radius:9px;padding:15px 19px;margin:10px 0;box-shadow:0 1px 2px #153c2a0a}.record p{margin:0 0 7px}.record a{font-size:.9rem;font-weight:600}.hidden{display:none!important}.results{color:#52685c;font-size:.92rem}.footer{background:var(--pine);color:#dce9e0;padding:28px 0;margin-top:50px}.footer a{color:white}@media(max-width:650px){.controls{grid-template-columns:1fr}.hero{padding:36px 0}.wrap{padding-left:17px;padding-right:17px}.group-head{align-items:flex-start;flex-direction:column;gap:0}.nav .wrap{gap:12px}}
+</style></head><body>
+<header class="hero"><div class="wrap"><div class="eyebrow">Open research catalogue · Pinus sylvestris</div><h1>UK Scots Pine Common Garden Trials</h1><p>Research and Data Resources</p><p>A curated collection of publications, datasets and doctoral theses associated with Scots pine common garden trials and related research in Scotland.</p></div></header>
+<nav class="nav" aria-label="Main navigation"><div class="wrap"><a href="#about">About</a><a href="#catalogue">Browse resources</a><a href="#papers-direct">Publications</a><a href="#datasets-direct">Datasets</a><a href="#theses-thesis">PhD theses</a></div></nav>
+<main class="wrap"><section class="intro" id="about"><h2>About this resource</h2><p>This catalogue brings together research outputs directly associated with long-term Scots pine common garden trials in Scotland, alongside related studies using overlapping provenances, families or research material. It links to the original journal publications, data repositories and institutional thesis records rather than duplicating them.</p><div class="feature"><strong>Explore the primary data collection</strong><br><a href="https://catalogue.ceh.ac.uk/documents/5337f8b1-939d-4fcb-bcb8-1bc7fe959e30" target="_blank" rel="noopener noreferrer">Scots pine trial datasets at the UKCEH Environmental Information Data Centre ↗</a></div><p><strong>How records are grouped:</strong> “Directly associated” outputs relate to the trial itself; “indirectly associated” outputs are related Scots pine research, including work on overlapping provenances or families. The bibliography is provided as supplied and has not been independently checked against publisher metadata.</p></section>
+<section id="catalogue"><h2>Browse research outputs</h2><div class="controls"><div><label for="search">Search titles, authors and keywords</label><input id="search" type="search" placeholder="e.g. Dothistroma, phenology, Perry" autocomplete="off"></div><div><label for="filter">Resource type</label><select id="filter"><option value="all">All resources</option><option value="papers">Publications</option><option value="datasets">Datasets</option><option value="theses">PhD theses</option></select></div></div><p class="results" id="results" aria-live="polite"></p>
+''' + body + '''</section></main><footer class="footer"><div class="wrap">UK Scots Pine Common Garden Trials · Research and Data Resources<br>Links direct to the original research outputs. Please cite the original publications and datasets.</div></footer>
+<script>
+(function(){const search=document.getElementById('search'),filter=document.getElementById('filter'),records=[...document.querySelectorAll('.record')],groups=[...document.querySelectorAll('.group')],results=document.getElementById('results');function update(){const q=search.value.trim().toLocaleLowerCase(),type=filter.value;let n=0;records.forEach(r=>{const visible=(type==='all'||r.dataset.type===type)&&(!q||r.dataset.text.includes(q));r.classList.toggle('hidden',!visible);if(visible)n++});groups.forEach(g=>g.classList.toggle('hidden',![...g.querySelectorAll('.record')].some(r=>!r.classList.contains('hidden'))));results.textContent=n+' resource'+(n===1?'':'s')+' shown';}search.addEventListener('input',update);filter.addEventListener('change',update);update();})();
+</script></body></html>'''
+Path('/mnt/data/index.html').write_text(page,encoding='utf-8')
+print({k:len(v) for k,v in sections.items()});print('bytes',len(page.encode()))
+PY
+python /mnt/data/build_site.py
