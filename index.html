@@ -11,11 +11,11 @@
 
 .logo-bar {
  background: #000000;
- padding: 20px 8%;
+ padding: 14px 8%;
 }
 
 .ukceh-logo {
- width: 200px;
+ width: 180px;
  height: auto;
  display: block;
 }
@@ -31,18 +31,31 @@ body {
 header {
  background: #90A968;
  color: #000000;
- padding: 65px 8%;
+ padding: 38px 8% 42px;
 }
 
 header h1 {
-  font-size: 38px;
-  margin: 0 0 10px;
+ font-size: 36px;
+ line-height: 1.2;
+ margin: 0 0 8px;
+ max-width: 900px;
 }
 
 header p {
- font-size: 18px;
- max-width: 800px;
+ font-size: 16px;
+ max-width: 760px;
  color: #000000;
+ margin: 0;
+}
+
+header .subtitle {
+ font-size: 21px;
+ font-weight: 600;
+ margin: 0 0 18px;
+}
+
+header .description {
+ line-height: 1.6;
 }
 
 nav {
@@ -131,12 +144,16 @@ footer {
 
 @media (max-width: 600px) {
   header {
-    padding: 35px 6%;
-  }
+ padding: 30px 6%;
+}
 
-  header h1 {
-    font-size: 29px;
-  }
+header h1 {
+ font-size: 29px;
+}
+
+header .subtitle {
+ font-size: 19px;
+}
 
   nav {
     padding: 15px 6%;
@@ -155,13 +172,17 @@ footer {
 </div>
 
 <header>
-  <h1>UK Scots Pine Common Garden Trials</h1>
-  <p><strong>Research and Data Resources</strong></p>
-  <p>
-    A curated collection of research publications, datasets
-    and doctoral theses associated with Scots pine
-    (<i>Pinus sylvestris</i>) common garden trials in Scotland.
-  </p>
+ <h1>UK Scots Pine Common Garden Trials</h1>
+
+ <p class="subtitle">
+ Research and Data Resources
+ </p>
+
+ <p class="description">
+ An open catalogue of publications, datasets and doctoral
+ theses associated with Scots pine (<i>Pinus sylvestris</i>)
+ common garden experiments in Scotland.
+ </p>
 </header>
 
 <nav>
