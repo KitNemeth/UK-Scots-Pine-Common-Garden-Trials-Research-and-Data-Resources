@@ -13,12 +13,28 @@
  background: #000000;
  padding: 14px 8%;
  border-bottom: 3px solid #DBFE52;
+ display: flex;
+ align-items: center;
+ flex-wrap: wrap;
+ gap: 35px;
 }
 
-.ukceh-logo {
- width: 180px;
- height: auto;
- display: block;
+.logo-bar img {
+ width: auto;
+ height: 55px;
+ max-width: 100%;
+ object-fit: contain;
+}
+
+@media (max-width: 600px) {
+ .logo-bar {
+  gap: 20px;
+  padding: 14px 6%;
+ }
+
+ .logo-bar img {
+  height: 38px;
+ }
 }
 
 body {
@@ -193,9 +209,16 @@ header .subtitle {
 <body>
 
 <div class="logo-bar">
+
  <img src="UKCEH_Logo_Master_White.png"
-      alt="UK Centre for Ecology & Hydrology"
-      class="ukceh-logo">
+ alt="UK Centre for Ecology & Hydrology">
+
+ <img src="JamesHutton.png"
+ alt="The James Hutton Institute">
+
+ <img src="Forest-footer-logo.svg"
+ alt="Forest Research">
+
 </div>
 
 <header>
