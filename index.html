@@ -87,17 +87,19 @@ header .description {
 
  nav {
  background: #000000;
- padding: 15px 8%;
+ padding: 15px 5%;
  display: flex;
  align-items: center;
- flex-wrap: wrap;
- gap: 25px;
+ flex-wrap: nowrap;
+ gap: 18px;
 }
 
-nav a {
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
+ nav a {
+ color: #FFFFFF;
+ text-decoration: none;
+ font-weight: bold;
+ font-size: 14px;
+ white-space: nowrap;
 }
 
 nav a:hover {
@@ -164,7 +166,8 @@ a {
 }
 
  nav #search {
- width: 200px;
+ width: 180px;
+ min-width: 150px;
  padding: 8px 12px;
  font-size: 14px;
  margin: 0 0 0 auto;
@@ -172,7 +175,6 @@ a {
  border-radius: 4px;
  background: #FFFFFF;
  color: #000000;
- align-self: center;
 }
 
 footer {
@@ -222,14 +224,15 @@ footer {
   }
 
   nav {
-    padding: 15px 6%;
-    gap: 15px;
-  }
+ padding: 15px 6%;
+ flex-wrap: wrap;
+ gap: 15px;
+}
 
-  nav #search {
-    width: 100%;
-    margin: 10px 0 0;
-  }
+nav #search {
+ width: 100%;
+ margin: 10px 0 0;
+}
 }
 </style>
 </head>
